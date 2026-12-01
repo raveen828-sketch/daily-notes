@@ -1,2 +1,0 @@
-# daily-notes
-notes app 
