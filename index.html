@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient floating dust/warmth -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Optional Secret PIN Lock Overlay (enabled when SITE_CONFIG.pin is set in envelopes.js) -->
+  <div class="pin-overlay hidden" id="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <div class="pin-card">
+      <div class="pin-seal" aria-hidden="true">♥</div>
+      <h1 class="pin-title" id="pin-title">Daily Notes</h1>
+      <p class="pin-hint" id="pin-hint">Enter our little code to open</p>
+      <div class="pin-dots" id="pin-dots" aria-live="polite"></div>
+      <p class="pin-error hidden" id="pin-error">Not quite, try again</p>
+      <div class="pin-keypad" id="pin-keypad">
+        <button type="button" class="pin-key" data-digit="1">1</button>
+        <button type="button" class="pin-key" data-digit="2">2</button>
+        <button type="button" class="pin-key" data-digit="3">3</button>
+        <button type="button" class="pin-key" data-digit="4">4</button>
+        <button type="button" class="pin-key" data-digit="5">5</button>
+        <button type="button" class="pin-key" data-digit="6">6</button>
+        <button type="button" class="pin-key" data-digit="7">7</button>
+        <button type="button" class="pin-key" data-digit="8">8</button>
+        <button type="button" class="pin-key" data-digit="9">9</button>
+        <button type="button" class="pin-key" data-digit=".">.</button>
+        <button type="button" class="pin-key" data-digit="0">0</button>
+        <button type="button" class="pin-key pin-key-action" data-action="back" aria-label="Backspace">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick 1-Tap Lock Button (only shown when PIN is enabled) -->
+  <button class="quick-lock-btn hidden" id="quick-lock-btn" type="button" title="Lock page" aria-label="Lock page">
+    <svg class="inline-art-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+      <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+    </svg>
+    <span>Lock</span>
+  </button>
+
+  <div class="page-wrapper" id="page-wrapper">
+    <!-- Header / Hero -->
+    <header class="hero">
+      <div class="hero-stamp" aria-hidden="true">
+        <span>AIR MAIL</span>
+        <span class="stamp-heart">♥</span>
+        <span>ALWAYS</span>
+      </div>
+      <p class="hero-eyebrow" id="hero-eyebrow">A quiet place, just for you</p>
+      <h1 class="hero-title" id="hero-title">Open When You Need Me</h1>
+      <p class="hero-subtitle" id="hero-subtitle">
+        Even when we can't talk as much as we want, I'm still right here. Pick an envelope for whatever you're feeling right now.
+      </p>
+
+      <!-- Pinned Note from Him (easy to update in envelopes.js) -->
+      <aside class="pinned-note" id="pinned-note" aria-label="Pinned note">
+        <div class="pin-tape" aria-hidden="true"></div>
+        <div class="pinned-note-header">
+          <span class="pinned-label">Pinned note for you</span>
+          <span class="pinned-date" id="pinned-date"></span>
+        </div>
+        <p class="pinned-text" id="pinned-text"></p>
+      </aside>
+    </header>
+
+    <!-- Quick Comfort Bar -->
+    <section class="comfort-bar" aria-label="Quick comfort tools">
+      <button class="comfort-btn" id="btn-hug" type="button">
+        <span class="comfort-icon" aria-hidden="true">
+          <svg class="inline-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.5s-7.5-4.6-9.2-9C1.6 8.3 3.8 5 7.1 5c1.9 0 3.6 1 4.9 2.5C13.3 6 15 5 16.9 5c3.3 0 5.5 3.3 4.3 6.5-1.7 4.4-9.2 9-9.2 9z"></path>
+            <path d="M8.5 11.5c.8 1 2 1.5 3.5 1.5s2.7-.5 3.5-1.5"></path>
+          </svg>
+        </span>
+        <span>Need a hug?</span>
+      </button>
+      <button class="comfort-btn" id="btn-breathe" type="button">
+        <span class="comfort-icon" aria-hidden="true">
+          <svg class="inline-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 4C11 4 6 9 6 17c0 1 .1 2 .3 3"></path>
+            <path d="M6.3 20C14 20 19 15 19 7V4"></path>
+            <path d="M6.5 19.5L15 11"></path>
+            <path d="M11 15v-3.5"></path>
+            <path d="M11 15h3.5"></path>
+          </svg>
+        </span>
+        <span>Breathe with me</span>
+      </button>
+      <button class="comfort-btn" id="btn-random" type="button">
+        <span class="comfort-icon" aria-hidden="true">
+          <svg class="inline-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+          </svg>
+        </span>
+        <span>Pick one for me</span>
+      </button>
+    </section>
+
+    <!-- Mood Filter Pills -->
+    <nav class="filter-nav" aria-label="Filter envelopes by mood">
+      <div class="filter-pills" id="filter-pills">
+        <!-- Populated dynamically from envelopes.js -->
+      </div>
+    </nav>
+
+    <!-- Envelope Grid -->
+    <main class="envelopes-section">
+      <div class="envelopes-meta">
+        <span id="envelope-count">0 envelopes</span>
+        <button class="reset-opened-btn" id="btn-show-favorites" type="button" aria-pressed="false">
+          ★ Favorites (<span id="fav-count">0</span>)
+        </button>
+      </div>
+
+      <div class="envelope-grid" id="envelope-grid" role="list">
+        <!-- Envelopes rendered by app.js -->
+      </div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <p class="empty-icon" aria-hidden="true">
+          <svg class="inline-art-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+          </svg>
+        </p>
+        <p class="empty-text">No envelopes here yet.</p>
+        <button class="text-link-btn" id="btn-clear-filter" type="button">Show all envelopes</button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-signoff" id="footer-signoff">Always in your corner.</p>
+      <p class="footer-small">Bookmark this page so it's always one tap away.</p>
+    </footer>
+  </div>
+
+  <!-- Envelope Reading Modal -->
+  <div class="modal-backdrop hidden" id="note-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-container">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close note">&times;</button>
+
+      <article class="stationery-card">
+        <div class="stationery-top-border" aria-hidden="true"></div>
+
+        <div class="stationery-header">
+          <div class="stationery-meta-left">
+            <span class="stationery-category" id="modal-category"></span>
+            <span class="stationery-counter" id="modal-note-counter"></span>
+          </div>
+          <button class="fav-toggle" id="modal-fav-btn" type="button" aria-label="Save to favorites" title="Save to favorites">
+            <span class="fav-star">☆</span>
+          </button>
+        </div>
+
+        <h2 class="stationery-title" id="modal-title"></h2>
+        <div class="stationery-divider" aria-hidden="true">
+          <span></span><span class="divider-dot">✦</span><span></span>
+        </div>
+
+        <div class="stationery-body" id="modal-body"></div>
+
+        <!-- Optional P.S. Box -->
+        <div class="stationery-ps hidden" id="modal-ps">
+          <span class="ps-label">P.S.</span>
+          <span id="modal-ps-text"></span>
+        </div>
+
+        <!-- Optional Song / Link Box -->
+        <div class="stationery-song hidden" id="modal-song">
+          <span class="song-icon" aria-hidden="true">♪</span>
+          <div class="song-info">
+            <span class="song-label">Play this while you read</span>
+            <a href="#" target="_blank" rel="noopener noreferrer" id="modal-song-link" class="song-link"></a>
+          </div>
+        </div>
+
+        <div class="stationery-footer">
+          <span class="stationery-signature" id="modal-signature"></span>
+          <div class="stationery-actions">
+            <button class="next-note-btn" id="modal-next-btn" type="button">Read another ↻</button>
+            <button class="seal-again-btn" id="modal-seal-btn" type="button">Close</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Virtual Hug Modal -->
+  <div class="modal-backdrop hidden" id="hug-modal" role="dialog" aria-modal="true" aria-labelledby="hug-title">
+    <div class="modal-container modal-small">
+      <button class="modal-close" id="hug-close" type="button" aria-label="Close hug">&times;</button>
+      <div class="comfort-card">
+        <h2 class="comfort-card-title" id="hug-title">Hold My Hand</h2>
+        <p class="comfort-card-desc">Press and hold the heart for as long as you need.</p>
+
+        <div class="hug-interactive">
+          <button class="hug-circle" id="hug-hold-btn" type="button" aria-label="Press and hold for a hug">
+            <span class="hug-ripple" aria-hidden="true"></span>
+            <span class="hug-heart" aria-hidden="true">♥</span>
+            <span class="hug-prompt" id="hug-prompt">Hold here</span>
+          </button>
+        </div>
+
+        <p class="hug-message" id="hug-message">Whenever you feel alone, I'm right on the other side of this.</p>
+        <p class="hug-counter" id="hug-counter"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breathe With Me Modal -->
+  <div class="modal-backdrop hidden" id="breathe-modal" role="dialog" aria-modal="true" aria-labelledby="breathe-title">
+    <div class="modal-container modal-small">
+      <button class="modal-close" id="breathe-close" type="button" aria-label="Close breathing exercise">&times;</button>
+      <div class="comfort-card">
+        <h2 class="comfort-card-title" id="breathe-title">Breathe With Me</h2>
+        <p class="comfort-card-desc">Let's slow everything down for a minute. Just follow the circle.</p>
+
+        <div class="breathe-stage">
+          <div class="breathe-ring" id="breathe-ring">
+            <span class="breathe-text" id="breathe-text">Ready?</span>
+          </div>
+        </div>
+
+        <button class="primary-pill-btn" id="breathe-toggle-btn" type="button">Start breathing</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="envelopes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
